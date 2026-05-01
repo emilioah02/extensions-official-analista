@@ -1,0 +1,26 @@
+schema_version: "1.0"
+name: analista
+version: 1.0.0
+publisher: agromeda
+display_name: { es: Analista, en: Analyst }
+description:
+  es: Dashboards multi-parcela, comparativos por ciclo y benchmarks por bioregión.
+  en: Multi-parcel dashboards, per-cycle comparatives and bioregion benchmarks.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-analista
+categories: [reporting, ai_management]
+applies_to:
+  systems: ["*"]
+min_app_version: "2.0.0"
+target_size_kb_max: 2048
+permissions: [read:active_parcel, read:all_parcels, read:org_members, read:milpa_history, ai_chat:context, storage:local]
+pricing: { model: subscription, tier_required: Pro }
+contributes:
+  sidebar_entries:
+    - { id: analista_main, label: { es: Analista, en: Analyst }, icon: analytics, route: /analista, order: 320 }
+  screens:
+    - { id: analista_dashboard, route: /analista, runtime: declarative, entry: ui/dashboard.yaml }
+    - { id: analista_compare_cycles, route: /analista/comparar-ciclos, runtime: declarative, entry: ui/compare_cycles.yaml }
+    - { id: analista_benchmark, route: /analista/benchmark, runtime: declarative, entry: ui/benchmark.yaml }
+  milpa_topics:
+    - knowledge/interpretacion-analitica.milpa-pack.yaml
